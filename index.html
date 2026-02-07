@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>i got a question for you lil pookie</title>
+
+
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffb6c1;
+
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .container img {
+      width: 200px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #4a1f2f;
+      font-size: 38px;
+      margin-bottom: 30px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .button-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .btn {
+      position: relative;
+      padding: 14px 46px;
+      font-size: 22px;
+      border: none;
+      border-radius: 30px;
+      background-color: #ff5c8a;
+      color: white;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .btn-yes::after {
+      content: "❤";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      font-size: 28px;
+    }
+
+    .btn-yes:hover::after {
+      animation: pulse 0.8s ease-out forwards;
+    }
+
+    .btn-no {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 0;
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.6);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.9;
+      }
+    }
+
+    .btn:hover {
+      background-color: #ff3d73;
+    }
+
+    a {
+      text-decoration: none;
+    }
+  </style>
+
+
+</head>
+
+<body>
+
+  <div class="container">
+    <img src="minion.gif" alt="Cute gif">
+    <h1>Will you be my valentine pookie?</h1>
+
+    <button id="play-music"
+      style="padding: 8px 16px; font-size: 16px; border-radius: 8px; background:#ff5c8a; color:white; border:none; cursor:pointer; margin: 20px 0 40px 0;">
+      Click Me
+    </button>
+
+    <audio id="valentine-music" src="track.mp3" loop></audio>
+
+    <script>
+      const btn = document.getElementById("play-music");
+      const music = document.getElementById("valentine-music");
+
+      btn.addEventListener("click", () => {
+        music.play();
+        btn.style.display = "none";
+      });
+    </script>
+
+    <div class="button-row">
+      <a href="yes.html">
+        <button class="btn btn-yes" id="yes-btn">Yes</button>
+      </a>
+      <a href="no.html">
+        <button class="btn btn-no">No</button>
+      </a>
+    </div>
+  </div>
+
+</body>
+
+</html>

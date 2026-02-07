@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>SAD</title>
+  <meta charset="UTF-8" />
+
+  <link rel="stylesheet" href="https://unpkg.com/xp.css" />
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #808080;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      font-family: monospace;
+      opacity: 0.8;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.9;
+      }
+
+      to {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .window {
+      z-index: 1;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const container = document.getElementById("hearts");
+
+    function spawnHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💔"
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+
+      container.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(spawnHeart, 400);
+  </script>
+  <audio id="crash-sound" src="crash.mp3" preload="auto"></audio>
+  <script>
+    const crashSound = document.getElementById("crash-sound");
+    crashSound.play().catch(() => {
+
+      const play = () => { crashSound.play(); window.removeEventListener("click", play); window.removeEventListener("keydown", play); };
+      window.addEventListener("click", play);
+      window.addEventListener("keydown", play);
+    });
+  </script>
+
+  <div class="window" style="width: 250px">
+    <div class="title-bar">
+      <div class="title-bar-text">Unexpected action :(</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button>
+        <button aria-label="Restore"></button>
+        <button aria-label="Close"></button>
+      </div>
+    </div>
+
+    <div class="window-body">
+      <p>Why would you click no :(((</p>
+      <a href="starters.html">
+        <button>Go backkkk</button>
+      </a>
+
+
+    </div>
+  </div>
+</body>
+
+</html>

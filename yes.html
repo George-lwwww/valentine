@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>I Love You Pookie</title>
+  <link rel="stylesheet" href="https://unpkg.com/xp.css" />
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to top, #fff0f5 0%, #ff92b6 100%);
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 24px;
+      font-family: monospace;
+      opacity: 0.8;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.9;
+      }
+
+      to {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: #7a2e4d;
+    }
+
+    .content img {
+      width: 50%;
+      max-width: 350px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+
+    .content h1 {
+      font-size: 36px;
+      margin-bottom: 30px;
+      animation: floatText 3s ease-in-out infinite;
+    }
+
+    @keyframes floatText {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .content a button {
+      padding: 8px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #ff92b6, #ff4d94);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .content a button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(135deg, #ff4d94, #ff1a6a);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="content">
+    <img id="slideshow" src="1.jpg" alt="Batman with flowers">
+
+    <h1>YESSSSSSSS</h1>
+    <h1>I love you more than anything my lil thunda</h1>
+
+    <p>
+      Ανυπομονώ να γυρίσω κοντά σου, στο γλυκό σου μικρό σπιτάκι και να σου δώσω χίλια φιλιά ξανά και ξανά,<br>
+      να ξυπνάμε επιτέλους ο ένας δίπλα στον άλλο, μπορώντας να σε νιώθω πάλι κοντά μου.<br>
+      Μου λείπει να κοιτάζω τα όμορφα ματάκια σου.
+    </p>
+  </div>
+
+  <button id="play-music"
+    style="padding: 8px 16px; font-size: 16px; border-radius: 8px; background:#ff5c8a; color:white; border:none; cursor:pointer; margin: 20px 0 40px 0;">
+    Click Me
+  </button>
+
+  <audio id="valentine-music" src="love.mp3" loop></audio>
+
+  <script>
+    const container = document.getElementById("hearts");
+
+    const phrases = [
+      "I love you",
+      "i miss you...",
+      "cant wait to be with u again",
+      "❤️",
+      "🌹"
+    ];
+
+    function spawnHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+
+      const randomText = phrases[Math.floor(Math.random() * phrases.length)];
+      heart.textContent = randomText;
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 6 + Math.random() * 6 + "s";
+
+      container.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 12000);
+    }
+
+    setInterval(spawnHeart, 700);
+  </script>
+
+
+  <script>
+    const images = ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"];
+    const slideshow = document.getElementById("slideshow");
+
+    let index = 0;
+
+    setInterval(() => {
+      index = (index + 1) % images.length;
+      slideshow.src = images[index];
+    }, 2500);
+  </script>
+
+  <script>
+    const btn = document.getElementById("play-music");
+    const music = document.getElementById("valentine-music");
+
+    btn.addEventListener("click", () => {
+      music.play();
+      btn.style.display = "none";
+    });
+  </script>
+
+</body>
+
+</html>
